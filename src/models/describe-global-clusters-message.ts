@@ -1,0 +1,48 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { filterSchema, type Filter } from "./filter.js";
+
+export type DescribeGlobalClustersMessage = {
+  /**
+   * The user-supplied cluster identifier. If this parameter is specified, information from only the
+   * specific cluster is returned. This parameter isn't case-sensitive.
+   */
+  globalClusterIdentifier?: string;
+  /**
+   * A filter that specifies one or more global DB clusters to describe. Supported filters:
+   * db-cluster-id accepts cluster identifiers and cluster Amazon Resource Names (ARNs). The results
+   * list will only include information about the clusters identified by these ARNs.
+   */
+  filters?: Filter[];
+  /**
+   * The maximum number of records to include in the response. If more records exist than the
+   * specified MaxRecords value, a pagination token called a marker is included in the response so
+   * that you can retrieve the remaining results.
+   */
+  maxRecords?: number;
+  /**
+   * An optional pagination token provided by a previous DescribeGlobalClusters request. If this
+   * parameter is specified, the response includes only records beyond the marker, up to the value
+   * specified by MaxRecords.
+   */
+  marker?: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const describeGlobalClustersMessageSchema: Schema<DescribeGlobalClustersMessage> =
+  s.object<DescribeGlobalClustersMessage>(
+    {
+      globalClusterIdentifier: s.optional(s.string()),
+      filters: s.optional(s.array(s.lazy(() => filterSchema))),
+      maxRecords: s.optional(s.int()),
+      marker: s.optional(s.string()),
+      _keysMap: {
+        globalClusterIdentifier: "GlobalClusterIdentifier",
+        filters: "Filters",
+        maxRecords: "MaxRecords",
+        marker: "Marker",
+      },
+    },
+    { additionalProperties: s.json() },
+  );

@@ -1,0 +1,17 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+
+export type AccessDeniedExceptionError = {
+  /** An error message explaining why access was denied. */
+  message: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const accessDeniedExceptionErrorSchema: Schema<AccessDeniedExceptionError> =
+  s.object<AccessDeniedExceptionError>(
+    {
+      message: s.string(),
+    },
+    { additionalProperties: s.json() },
+  );
